@@ -1,10 +1,11 @@
 # Khang Nguyen Tran — Portfolio
 
-Portfolio site for **Khang Nguyen Tran**, Physical Design Engineer (MEng ECE, University of Ottawa). One scrolling page: about, three case studies, experience, toolchain, mentoring, education, contact, plus a downloadable resume.
+Portfolio site for **Khang Nguyen Tran**, MEng ECE student at the University of Ottawa, seeking Summer and Fall 2027 co-op positions. One scrolling page: about, education, four case studies, experience, toolchain, mentoring, contact, plus a downloadable resume.
 
-- **Live site:** https://megaficer.github.io/portfolio/ _(after issue #1 is completed)_
+- **Repository:** https://github.com/MEGAFICER/portfolio-coop _(private)_
+- **Configured site URL:** https://megaficer.github.io/portfolio-coop/ _(requires a separate Pages deployment)_
 - **Stack:** Astro 7 · TypeScript strict · hand-written CSS · Vitest · Playwright · Lighthouse CI
-- **Hosting:** GitHub Pages, deployed from `main` by GitHub Actions
+- **Hosting:** Prepared for GitHub Pages, with a manually triggered deployment workflow
 
 ---
 
@@ -13,23 +14,23 @@ Portfolio site for **Khang Nguyen Tran**, Physical Design Engineer (MEng ECE, Un
 Requirements: **Node ≥ 24.15** (jsdom 31), npm ≥ 10, and Chromium for the resume/OG build step.
 
 ```bash
-git clone https://github.com/MEGAFICER/portfolio.git
-cd portfolio
+git clone https://github.com/MEGAFICER/portfolio-coop.git
+cd portfolio-coop
 npm install
 npx playwright install chromium   # needed once: builds the resume PDF + OG image
-npm run dev                       # http://localhost:4321/portfolio/
+npm run dev                       # http://localhost:4321/portfolio-coop/
 ```
 
-The site is served under `/portfolio/` because it is a GitHub Pages **project site**. `http://localhost:4321/` will 404 — that is expected.
+The site is served under `/portfolio-coop/` because it is a GitHub Pages **project site**. `http://localhost:4321/` will 404 — that is expected.
 
 ## Scripts
 
 | Script                            | What it does                                                              |
 | --------------------------------- | ------------------------------------------------------------------------- |
-| `npm run dev`                     | Dev server with HMR at `/portfolio/`                                      |
+| `npm run dev`                     | Dev server with HMR at `/portfolio-coop/`                                 |
 | `npm run build`                   | Generates the resume PDF, OG image and touch icon, then builds `dist/`    |
 | `npm run build:fast`              | `astro build` only, skipping generated assets (assets must already exist) |
-| `npm run serve`                   | Serves the built `dist/` at `http://localhost:4322/portfolio/`            |
+| `npm run serve`                   | Serves the built `dist/` at `http://localhost:4322/portfolio-coop/`       |
 | `npm run check`                   | `astro check` — TypeScript and Astro diagnostics                          |
 | `npm run lint` / `lint:fix`       | ESLint, including Astro accessibility rules                               |
 | `npm run format` / `format:check` | Prettier                                                                  |
@@ -46,8 +47,8 @@ src/
   data/            content as JSON + Zod schemas — the single source of truth
   components/
     layout/        header, footer, skip link, theme toggle
-    sections/      hero, about, work, experience, engagements, skills,
-                   mentoring, education, contact
+    sections/      hero, about, education, work, experience, engagements,
+                   skills, mentoring, contact
     seo/           <head> metadata
     ui/            buttons, section headers, resume download
   layouts/         BaseLayout: head, theme resolver, JSON-LD
@@ -83,13 +84,13 @@ Everything a recruiter reads comes from `src/data/`:
 
 Rules enforced by tests:
 
-- Client and foundry names must not appear (`tests/unit/content.test.ts`). Keep `7nm-class` style node descriptions. See `docs/adr/ADR-0011-confidentiality-policy.md`.
+- The owner-supplied TSMC, INTEL and UMC project titles are allowed in the local co-op copy. Other customer or foundry names remain withheld (`tests/unit/content.test.ts`). See `docs/adr/ADR-0011-confidentiality-policy.md`.
 - Every field in `src/data/schema.ts` is required unless marked optional. A missing field fails the build with the field name.
 - The same data feeds the page, the resume PDF and the structured data. Edit once.
 
 ## Resume
 
-`public/resume/khang-nguyen-tran-resume.pdf` is **generated at build time** from `src/data/*.json` by `scripts/generate-assets.mjs` and is gitignored. The download button names the file `Khang-Nguyen-Tran-Resume-YYYY-MM-DD-HHmm.pdf` at click time.
+`public/resume/khang-nguyen-tran-resume.pdf` is **generated at build time** from `src/data/*.json` by `scripts/generate-assets.mjs` and is gitignored. The download button names the file `Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf` at click time. Without JavaScript, the filename keeps the same name, education and co-op label without the timestamp. The PDF's section order is unchanged.
 
 To publish your own designed PDF instead:
 
@@ -100,16 +101,16 @@ To publish your own designed PDF instead:
 
 ## Deployment
 
-The workflow `.github/workflows/deploy.yml` builds and publishes on every push to `main`, using GitHub's official Pages actions (OIDC, no stored tokens).
+The private repository upload does not publish a website. The workflow `.github/workflows/deploy.yml` can build and publish the site when run manually, using GitHub's official Pages actions (OIDC, no stored tokens).
 
 **One-time setup, done by the repository owner (Khang):**
 
 1. Repository → **Settings → Pages**.
 2. **Build and deployment → Source: GitHub Actions**.
-3. Push to `main` (or run the workflow manually).
-4. The site appears at `https://megaficer.github.io/portfolio/`.
+3. When ready to publish, run the **Deploy to GitHub Pages** workflow manually from Actions.
+4. The site appears at `https://megaficer.github.io/portfolio-coop/`.
 
-Tracked as **issue #1**. Until it is done, the deploy job fails at the upload step — the code is not the problem.
+The original repository's issue numbers and `docs/HANDOVER.md` refer to the earlier portfolio release. Pages has not been enabled as part of this source upload.
 
 ### Changing the URL
 
@@ -117,7 +118,7 @@ Tracked as **issue #1**. Until it is done, the deploy job fails at the upload st
 
 | Target                                 | `SITE`                        | `BASE`                   |
 | -------------------------------------- | ----------------------------- | ------------------------ |
-| Current project site                   | `https://megaficer.github.io` | `/portfolio`             |
+| Current project site                   | `https://megaficer.github.io` | `/portfolio-coop`        |
 | Custom domain (`khangtran.dev`)        | `https://khangtran.dev`       | `/` + add `public/CNAME` |
 | User site (`megaficer.github.io` repo) | `https://megaficer.github.io` | `/`                      |
 
@@ -125,7 +126,7 @@ After changing them, update `public/robots.txt` (sitemap URL) and run the full t
 
 ## Ownership and handover
 
-The repository already lives under Khang's GitHub account (`MEGAFICER`), so the Pages URL carries his handle, not a helper's. Nothing needs migrating.
+This co-op version lives in `MEGAFICER/portfolio-coop`. The original `MEGAFICER/portfolio` repository and its live site remain separate. CI keeps Lighthouse reports as local artifacts rather than uploading them to public report storage.
 
 If the site is ever rebuilt under a different account:
 
@@ -162,7 +163,7 @@ The original source documents (`.docx` work details and the LinkedIn export) are
 | -------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
 | `EBADENGINE` / jsdom errors                  | Node older than 24.15                                 | `fnm use 24.15` or newer                      |
 | `Asset generation failed` / Chromium missing | Playwright browsers not installed                     | `npx playwright install chromium`             |
-| Site 404s locally at `/`                     | Base path is `/portfolio`                             | use `http://localhost:4321/portfolio/`        |
+| Site 404s locally at `/`                     | Base path is `/portfolio-coop`                        | use `http://localhost:4321/portfolio-coop/`   |
 | Deploy fails at `upload-pages-artifact`      | Pages not enabled                                     | complete issue #1                             |
 | Fonts look generic                           | Fontsource CSS import missing from `BaseLayout.astro` | re-add the two `@fontsource-variable` imports |
 | Theme flashes light on a dark device         | inline resolver removed from `<head>`                 | restore the script in `BaseLayout.astro`      |

@@ -25,7 +25,7 @@
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "lighthouse": "lhci autorun",
-    "serve": "node scripts/serve-dist.mjs --port 4322 --base /portfolio",
+    "serve": "node scripts/serve-dist.mjs --port 4322 --base /portfolio-coop",
     "prepare": "husky",
     "verify": "npm run lint && npm run format:check && npm run check && npm run test:coverage"
   },

@@ -38,11 +38,21 @@ test.describe('accessibility', () => {
     for (const expected of ['light', 'dark']) {
       await toggle.click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', expected);
+      // Audit settled colours after the hero entrance and theme transitions.
+      await page.locator('.intro').evaluate(async (intro) => {
+        await Promise.all(
+          intro.getAnimations({ subtree: true }).map((animation) => animation.finished),
+        );
+      });
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-      expect(
-        results.violations.map((violation) => violation.id),
-        expected,
-      ).toEqual([]);
+      const summary = results.violations.map((violation) => ({
+        id: violation.id,
+        nodes: violation.nodes.map((node) => ({
+          target: node.target,
+          failure: node.failureSummary,
+        })),
+      }));
+      expect(summary, `${expected}: ${JSON.stringify(summary, null, 2)}`).toEqual([]);
     }
   });
 
@@ -61,7 +71,7 @@ test.describe('accessibility', () => {
       if (href.includes('#')) visited.add(href.split('#')[1] ?? '');
     }
 
-    for (const id of ['about', 'work', 'experience', 'skills', 'contact']) {
+    for (const id of ['about', 'education', 'work', 'experience', 'skills', 'contact']) {
       expect(visited.has(id), `keyboard never reached #${id}`).toBe(true);
     }
   });

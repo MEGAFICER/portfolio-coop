@@ -2,12 +2,12 @@
 
 - **Status:** Implemented
 - **Owner:** Khang Nguyen Tran
-- **Last updated:** 2026-11-23
+- **Last updated:** 2026-12-03
 - **Verification:** `tests/unit/content.test.ts` (anonymisation, dates, required facts)
 
 ## Purpose
 
-The site exists to get Khang interviews for **Winter 2027 internships** and **Summer 2027 co-ops** in Ottawa, Montréal and Toronto, and to establish him as a **physical design engineer on a senior track**. The copy is the product.
+The local co-op portfolio targets **Summer and Fall 2027 co-op work terms** in Ottawa, Montréal and Toronto, with interviews during **Winter 2027**. It introduces Khang as a current MEng ECE student with production physical design experience. The copy is the product.
 
 ## Audience
 
@@ -17,8 +17,8 @@ The site exists to get Khang interviews for **Winter 2027 internships** and **Su
 
 ## Positioning
 
-- Role: **Physical Design Engineer**, targeting **implementation, STA and PV/signoff**.
-- Trajectory: senior PD responsibilities now — block ownership, methodology, automation, mentoring.
+- Display role: **M.ENG. ECE AT UOTTAWA**, targeting **implementation, STA and PV/signoff**.
+- Experience: block ownership, methodology, automation and mentoring, described through specific contributions.
 - Proof: 3.5 years, 4 taped-out blocks, 13K to 3.7M instances, up to ~801 MHz, 7nm/16nm/14nm-class.
 - Status: full-time MEng student at the University of Ottawa since September 2026; not currently employed in industry.
 
@@ -31,11 +31,11 @@ The site exists to get Khang interviews for **Winter 2027 internships** and **Su
 | FR-2.3  | Experience is reverse chronological: Faraday, Uniquify, Synopsys.                                        | Must     |
 | FR-2.4  | Synopsys is described as a part-time training programme; Uniquify as an internship. Neither is inflated. | Must     |
 | FR-2.5  | Faraday ends July 2026 and is never described as current.                                                | Must     |
-| FR-2.6  | Client and product names are withheld; node classes and all numeric metrics are real.                    | Must     |
+| FR-2.6  | Owner-supplied project titles are allowed locally; other customer and product names remain withheld.     | Must     |
 | FR-2.7  | IELTS score and the presentation contest are not published.                                              | Must     |
 | FR-2.8  | The 45 nm flip-flop thesis and the fertigation research are published. Languages are published.          | Must     |
-| FR-2.9  | Three case studies appear, strongest first: 3.7M-instance block, 1.4M wrapper, DDR PHY.                  | Must     |
-| FR-2.10 | Work eligibility is stated as up to 24 h/week in Winter 2027 and 40 h/week in Summer 2027.               | Must     |
+| FR-2.9  | Four case studies keep this order: 3.7M NoC, 1.4M EMI, DDR PHY, then the 94K test chip.                  | Must     |
+| FR-2.10 | Summer and Fall 2027 are co-op work terms; Winter 2027 is identified as the interview period.            | Must     |
 | FR-2.11 | No sentence claims a result Khang cannot defend in an interview.                                         | Must     |
 
 ## Copy rules
@@ -51,7 +51,7 @@ The site exists to get Khang interviews for **Winter 2027 internships** and **Su
 
 1. `tests/unit/content.test.ts` passes: anonymisation list, dates, required facts, forbidden topics.
 2. The hero states name, role, availability and mode in the first viewport at 1280×800.
-3. Every case study contains a problem, at least three actions and an outcome.
+3. Every case study contains a concise overview, a problem, at least three actions and an outcome.
 4. A reader who knows nothing about ASIC can still explain what Khang does after reading the About section.
 
 ## Out of scope
@@ -61,4 +61,4 @@ The site exists to get Khang interviews for **Winter 2027 internships** and **Su
 
 ## Related
 
-PRD-001, ADR-0011. Owner action items: confirm client anonymisation (issue #3), confirm location (issue #4).
+PRD-001, ADR-0011. Owner-supplied project labels are recorded in the content inventory for this local copy. The existing location confirmation remains tracked as issue #4.

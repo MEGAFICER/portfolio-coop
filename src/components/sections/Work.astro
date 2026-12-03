@@ -7,9 +7,9 @@ import SectionHeader from '../ui/SectionHeader.astro';
   <div class="container">
     <SectionHeader
       id="work-title"
-      index="02"
+      index="03"
       kicker="Selected work"
-      title="Three blocks, three different problems"
+      title="Physical design projects"
       lede={caseStudies.intro}
     />
 
@@ -21,6 +21,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
             <h3 class="work__name" id={`case-${study.id}`}>
               {study.name}
             </h3>
+            <p class="work__summary">{study.summary}</p>
           </header>
 
           <dl class="work__scale">
@@ -91,6 +92,13 @@ import SectionHeader from '../ui/SectionHeader.astro';
 
   .work__name {
     font-size: var(--step-3);
+  }
+
+  .work__summary {
+    font-size: var(--step-0);
+    line-height: var(--leading-normal);
+    color: var(--text-muted);
+    max-width: 64ch;
   }
 
   .work__scale {

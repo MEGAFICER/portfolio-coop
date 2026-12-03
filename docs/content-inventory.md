@@ -22,14 +22,14 @@ Status key: **✔ published** · **◐ needs confirmation** · **✘ excluded**
 
 ## Availability
 
-| Claim          | Value                                                              | Source       | Status |
-| -------------- | ------------------------------------------------------------------ | ------------ | ------ |
-| Terms          | Winter 2027 internship, Summer 2027 co-op                          | OWNER        | ✔      |
-| Hours          | up to 24 h/week in Winter 2027; 40 h/week full-time in Summer 2027 | OWNER        | ✔      |
-| Regions        | Ottawa, Montréal, Toronto                                          | OWNER        | ✔      |
-| Modes          | on-site, hybrid, remote                                            | OWNER        | ✔      |
-| Target roles   | physical design implementation, STA, physical verification         | OWNER        | ✔      |
-| Student status | full-time MEng, University of Ottawa, Nov 2026                     | OWNER + DOCX | ✔      |
+| Claim          | Value                                                      | Source             | Status |
+| -------------- | ---------------------------------------------------------- | ------------------ | ------ |
+| Terms          | Summer 2027 and Fall 2027 co-op work terms                 | OWNER (2026-12-03) | ✔      |
+| Interviews     | Available for interviews during Winter 2027                | OWNER (2026-12-03) | ✔      |
+| Regions        | Ottawa, Montréal, Toronto                                  | OWNER              | ✔      |
+| Modes          | on-site, hybrid, remote                                    | OWNER              | ✔      |
+| Target roles   | physical design implementation, STA, physical verification | OWNER              | ✔      |
+| Student status | full-time MEng, University of Ottawa, Nov 2026             | OWNER + DOCX       | ✔      |
 
 ## Employment
 
@@ -60,6 +60,21 @@ All from **DOCX** unless noted.
 | Tools             | Innovus, Thunder, Voltus, PrimeTime, PrimeClosure, Calibre, ICC2, Verdi | ✔                                                                       |
 | Scripting         | Tcl, AWK, C-shell, Python, Perl                                         | ✔                                                                       |
 
+### Owner-supplied project updates — 2026-12-03
+
+These updates apply to the co-op working copy. The owner requested the TSMC, INTEL and UMC project labels and subsequently authorized uploading this version to the private `MEGAFICER/portfolio-coop` repository. The original repository and live site are not updated.
+
+| Project     | Owner-supplied information                                                                                                                 | Placement                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| NoC         | TSMC 7nm, 800MHz, 3M7 instances                                                                                                            | Selected work, first; existing detailed ~801 MHz figures retained                |
+| EMI         | INTEL 16nm, 528MHz, 1M4 instances                                                                                                          | Selected work, second                                                            |
+| DDR PHY     | UMC 14nm DDR PHY IP, 13k instances                                                                                                         | Selected work, third; existing NS/EW variant details retained                    |
+| Test chip   | UMC 22nm implementation, 94k instances                                                                                                     | Moved from supporting work to selected work, fourth; existing tasks retained     |
+| IR/EM       | UMC 22nm full-chip ASIC, 800MHz, 4M4 instances; Siemens Calibre, full-flatten IR/EM checks and analysis, power planning to improve IR-drop | Replaces the test-chip card in supporting work; tool and tasks supplied by OWNER |
+| Chip-top PV | TSMC full-chip 12nm                                                                                                                        | Combined with the existing chip-top physical verification tasks                  |
+
+Project summaries are condensed from the existing tasks and results. The existing four-block tape-out statistic above remains unconfirmed; adding projects does not change that count.
+
 ## Education
 
 | Claim       | Value                                                     | Source    | Status |
@@ -74,13 +89,13 @@ All from **DOCX** unless noted.
 
 ## Excluded by owner instruction
 
-| Item                          | Reason                            | Source  |
-| ----------------------------- | --------------------------------- | ------- |
-| IELTS 6.5                     | Not required; weakens the profile | OWNER   |
-| Top 5 presentation contest    | Not required; unverifiable detail | OWNER   |
-| Photograph                    | Text-only site                    | OWNER   |
-| Customer and foundry names    | Confidentiality policy (ADR-0011) | OWNER   |
-| Immigration or permit details | Not published                     | Default |
+| Item                             | Reason                                                                  | Source  |
+| -------------------------------- | ----------------------------------------------------------------------- | ------- |
+| IELTS 6.5                        | Not required; weakens the profile                                       | OWNER   |
+| Top 5 presentation contest       | Not required; unverifiable detail                                       | OWNER   |
+| Photograph                       | Text-only site                                                          | OWNER   |
+| Other customer and foundry names | Only the six requested project headings are excepted locally (ADR-0011) | OWNER   |
+| Immigration or permit details    | Not published                                                           | Default |
 
 ## Not published, worth adding later
 

@@ -36,7 +36,7 @@
 | FR-10.3 | Coverage thresholds fail the build when not met.                                                 | Must     |
 | FR-10.4 | Axe violations fail the pipeline; the report is uploaded as an artifact.                         | Must     |
 | FR-10.5 | Tests are deterministic: fixed dates injected, no reliance on wall-clock time or network.        | Must     |
-| FR-10.6 | E2E runs against the production build served under the real base path (`/portfolio/`).           | Must     |
+| FR-10.6 | E2E runs against the production build served under the real base path (`/portfolio-coop/`).      | Must     |
 | FR-10.7 | A failing test is never skipped silently; skips must state a reason (e.g. mobile keyboard path). | Must     |
 
 ## Acceptance criteria
@@ -44,7 +44,7 @@
 1. `npm run test:coverage` passes with thresholds met.
 2. `npx playwright test` passes across all three projects.
 3. A deliberate colour-token change that breaks AA fails `tests/unit/contrast.test.ts`.
-4. A deliberate client name added to a case study fails `tests/unit/content.test.ts`.
+4. An unapproved customer or foundry name added to a case study fails `tests/unit/content.test.ts`; the exact owner-requested project headings are allowed.
 5. Removing the `download` timestamp logic fails the e2e download test.
 
 ## Out of scope

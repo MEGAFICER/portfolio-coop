@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
  */
 
 const tokensPath = fileURLToPath(new URL('../../src/styles/tokens.css', import.meta.url));
-const css = readFileSync(tokensPath, 'utf8');
+const css = readFileSync(tokensPath, 'utf8').replace(/\r\n/g, '\n');
 
 function tokensFor(selector: string): Record<string, string> {
   const start = css.indexOf(selector);

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Minimal static server for `dist/` that reproduces GitHub Pages project-site
- * behaviour: files are served under a base path (`/portfolio/`), unknown paths
+ * behaviour: files are served under a base path (`/portfolio-coop/`), unknown paths
  * return `404.html` with status 404, and directories resolve to `index.html`.
  *
  * Used by Playwright (tests/e2e) and Lighthouse CI, because `astro preview`
  * daemonises and exits, which breaks process-based test harnesses.
  *
- *   node scripts/serve-dist.mjs --port 4322 --base /portfolio
+ *   node scripts/serve-dist.mjs --port 4322 --base /portfolio-coop
  */
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -21,7 +21,7 @@ for (let index = 2; index < process.argv.length; index += 2) {
 }
 
 const port = Number(args.get('--port') ?? 4322);
-const base = `/${(args.get('--base') ?? '/portfolio').replace(/^\/+|\/+$/g, '')}`.replace(
+const base = `/${(args.get('--base') ?? '/portfolio-coop').replace(/^\/+|\/+$/g, '')}`.replace(
   /\/$/,
   '',
 );

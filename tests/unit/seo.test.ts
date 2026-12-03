@@ -4,14 +4,14 @@ import { profile } from '@/data';
 
 describe('joinUrl', () => {
   it('produces a trailing-slash page URL', () => {
-    expect(joinUrl('https://megaficer.github.io', '/portfolio')).toBe(
-      'https://megaficer.github.io/portfolio/',
+    expect(joinUrl('https://megaficer.github.io', '/portfolio-coop')).toBe(
+      'https://megaficer.github.io/portfolio-coop/',
     );
   });
 
   it('appends a path segment', () => {
-    expect(joinUrl('https://megaficer.github.io', '/portfolio/', '404')).toBe(
-      'https://megaficer.github.io/portfolio/404/',
+    expect(joinUrl('https://megaficer.github.io', '/portfolio-coop/', '404')).toBe(
+      'https://megaficer.github.io/portfolio-coop/404/',
     );
   });
 
@@ -24,7 +24,7 @@ describe('joinUrl', () => {
 describe('buildPageMeta', () => {
   const base = {
     site: 'https://megaficer.github.io',
-    base: '/portfolio',
+    base: '/portfolio-coop',
     title: 'Khang Nguyen Tran — Physical Design Engineer',
     description: 'Portfolio of Khang Nguyen Tran.',
     siteName: 'Khang Nguyen Tran — Physical Design Engineer',
@@ -32,8 +32,8 @@ describe('buildPageMeta', () => {
 
   it('builds canonical, image and robots defaults', () => {
     const meta = buildPageMeta(base);
-    expect(meta.canonical).toBe('https://megaficer.github.io/portfolio/');
-    expect(meta.image).toBe('https://megaficer.github.io/portfolio/og/og.png');
+    expect(meta.canonical).toBe('https://megaficer.github.io/portfolio-coop/');
+    expect(meta.image).toBe('https://megaficer.github.io/portfolio-coop/og/og.png');
     expect(meta.type).toBe('profile');
     expect(meta.twitterCard).toBe('summary_large_image');
     expect(meta.robots).toContain('index');
@@ -42,7 +42,7 @@ describe('buildPageMeta', () => {
 
   it('marks non-home paths as website type', () => {
     const meta = buildPageMeta({ ...base, path: '404' });
-    expect(meta.canonical).toBe('https://megaficer.github.io/portfolio/404/');
+    expect(meta.canonical).toBe('https://megaficer.github.io/portfolio-coop/404/');
     expect(meta.type).toBe('website');
   });
 
@@ -58,14 +58,14 @@ describe('buildPageMeta', () => {
 });
 
 describe('buildPersonJsonLd', () => {
-  const jsonLd = buildPersonJsonLd(profile, 'https://megaficer.github.io/portfolio/');
+  const jsonLd = buildPersonJsonLd(profile, 'https://megaficer.github.io/portfolio-coop/');
 
   it('describes the person with schema.org Person', () => {
     expect(jsonLd['@context']).toBe('https://schema.org');
     expect(jsonLd['@type']).toBe('Person');
     expect(jsonLd.name).toBe(profile.name);
-    expect(jsonLd.jobTitle).toBe('Physical Design Engineer');
-    expect(jsonLd.url).toBe('https://megaficer.github.io/portfolio/');
+    expect(jsonLd.jobTitle).toBe('M.ENG. ECE AT UOTTAWA');
+    expect(jsonLd.url).toBe('https://megaficer.github.io/portfolio-coop/');
   });
 
   it('publishes contact and profile links', () => {

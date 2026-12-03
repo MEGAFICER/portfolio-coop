@@ -7,7 +7,7 @@
 
 ## Context
 
-The repository lives under Khang's account (`MEGAFICER/portfolio`). A push to `main` must publish the site. Options range from committing `dist/` (bad) to using a personal access token (worse) to using GitHub's first-party Pages pipeline.
+The original repository lives under Khang's account (`MEGAFICER/portfolio`) and publishes on pushes to `main`. The co-op copy uses the separate private `MEGAFICER/portfolio-coop` repository; its source upload does not publish a website.
 
 The build now includes generated artifacts (resume PDF, OG image, touch icon) that require a headless browser, so deployment must run a real build job, not just upload a folder.
 
@@ -20,6 +20,8 @@ Use **GitHub Actions** with the official Pages actions:
 - `actions/deploy-pages`
 
 Authenticate with OIDC (`id-token: write`) and `pages: write`, driven by a `github-pages` environment. Deploy only from `main`, with `concurrency: pages` and `cancel-in-progress: false` so an in-flight deploy is never torn apart.
+
+For the co-op repository, deployment is triggered manually. Repository visibility and Pages publication remain separate from the authorized source upload.
 
 ## Alternatives considered
 
@@ -38,5 +40,5 @@ Authenticate with OIDC (`id-token: write`) and `pages: write`, driven by a `gith
 **Negative / risks**
 
 - **Owner action required:** Pages must be enabled with "GitHub Actions" as the source (Settings → Pages). Until then, `deploy-pages` fails. Tracked as issue #1.
-- Private repositories require a paid plan for Pages; the repo is public, so this does not apply.
+- GitHub Pages requires a supported paid plan for private repositories. The co-op repository remains private until the owner requests otherwise.
 - Builds need Chromium in CI (~1 min overhead) because the resume PDF is a build artifact.

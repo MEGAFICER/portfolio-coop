@@ -16,7 +16,7 @@ Generate `public/resume/khang-nguyen-tran-resume.pdf` at build time from the sam
 1. `scripts/generate-assets.mjs` renders an A4 HTML resume from `src/data/*.json`.
 2. Playwright Chromium prints it with `tagged: true` (accessible PDF) and `outline: true`, falling back to untagged output on older Chromium.
 3. The same script renders the 1200×630 OG image and the 180×180 touch icon.
-4. The download button sets `download="Khang-Nguyen-Tran-Resume-YYYY-MM-DD-HHmm.pdf"` at click time.
+4. The download button sets `download="Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf"` at click time (owner-requested filename update, 2026-12-03). The existing PDF section order is preserved.
 
 Replacing the file with an owner-authored PDF is documented in PRD-009 and requires no component change.
 

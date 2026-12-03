@@ -1,4 +1,4 @@
-# ADR-0005 — URL strategy: project site under `/portfolio/`
+# ADR-0005 — URL strategy: project site under `/portfolio-coop/`
 
 - **Status:** Accepted
 - **Date:** 2026-11-23
@@ -12,11 +12,11 @@ GitHub Pages has two URL shapes:
 - **User site** — repository named `<user>.github.io`, served at `https://<user>.github.io/`.
 - **Project site** — any other repository, served at `https://<user>.github.io/<repo>/`.
 
-The repository is `MEGAFICER/portfolio`, so the site is a project site at `https://megaficer.github.io/portfolio/`. Every absolute path in the build must therefore include `/portfolio`, or assets 404 in production while working locally — the classic Pages failure.
+The repository is `MEGAFICER/portfolio-coop`, so the site is a project site at `https://megaficer.github.io/portfolio-coop/`. Every absolute path in the build must therefore include `/portfolio-coop`, or assets 404 in production while working locally — the classic Pages failure.
 
 ## Decision
 
-Configure `site: 'https://megaficer.github.io'` and `base: '/portfolio'` in `astro.config.mjs` as the **only** place the deployment target is declared. All internal URLs go through the tested `withBase()` helper or `import.meta.env.BASE_URL`. Canonical URLs and the OG image URL are built by `buildPageMeta()` with the base included.
+Configure `site: 'https://megaficer.github.io'` and `base: '/portfolio-coop'` in `astro.config.mjs` as the **only** place the deployment target is declared. All internal URLs go through the tested `withBase()` helper or `import.meta.env.BASE_URL`. Canonical URLs and the OG image URL are built by `buildPageMeta()` with the base included.
 
 ## Alternatives considered
 
@@ -29,11 +29,11 @@ Configure `site: 'https://megaficer.github.io'` and `base: '/portfolio'` in `ast
 **Positive**
 
 - One switch point for the deployment target; tests assert the join logic.
-- Trailingslash canonicalisation is explicit: `/portfolio/` is canonical, `/portfolio` redirects.
+- Trailingslash canonicalisation is explicit: `/portfolio-coop/` is canonical, `/portfolio-coop` redirects.
 - Moving to a custom domain later does not touch components.
 
 **Negative / risks**
 
-- Local dev and preview also run under `/portfolio/`, which surprises contributors. The README documents it, and `npm run serve` serves `dist/` at the same path.
-- The sitemap can double-list `/portfolio` and `/portfolio/` when `trailingSlash: 'ignore'`; filtered in `astro.config.mjs`.
+- Local dev and preview also run under `/portfolio-coop/`, which surprises contributors. The README documents it, and `npm run serve` serves `dist/` at the same path.
+- The sitemap can double-list `/portfolio-coop` and `/portfolio-coop/` when `trailingSlash: 'ignore'`; filtered in `astro.config.mjs`.
 - Any hard-coded `/`-rooted URL bypasses the helper. Enforced by review and by the e2e tests running against the built site under the base path.

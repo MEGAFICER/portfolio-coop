@@ -21,7 +21,7 @@ import {
 /**
  * Content tests. These are the guardrails that keep a build honest:
  *  - every file satisfies its schema
- *  - no client name leaks (anonymisation is a hard requirement, see ADR-0011)
+ *  - names outside the owner's approved project labels remain withheld (ADR-0011)
  *  - the facts other pages assume are actually present
  */
 
@@ -67,6 +67,18 @@ describe('schemas', () => {
 });
 
 describe('anonymisation', () => {
+  const approvedProjectLabels = [
+    'TSMC 7nm Network-on-chip (NOC) – 800MHz - 3M7 Instances',
+    'INTEL 16nm EMI block – 528MHz - 1M4 Instances',
+    'UMC 14nm DDR PHY IP - 13k Instances',
+    'UMC 22nm Test chip Implementation - 94k Instances',
+    'UMC 22nm ASIC Full-chip - 800MHz - 4M4 Instances',
+    'TSMC Full-chip 12nm – Chip-top Physical Verification',
+  ];
+  const contentOutsideApprovedLabels = approvedProjectLabels.reduce(
+    (content, label) => content.replaceAll(JSON.stringify(label), '""'),
+    allContent,
+  );
   const clientNames = [
     'TSMC',
     'Intel',
@@ -84,8 +96,8 @@ describe('anonymisation', () => {
     'Alchip',
   ];
 
-  it.each(clientNames)('does not name %s anywhere in the content', (client) => {
-    expect(allContent.toLowerCase()).not.toContain(client.toLowerCase());
+  it.each(clientNames)('does not name %s outside approved project labels', (client) => {
+    expect(contentOutsideApprovedLabels.toLowerCase()).not.toContain(client.toLowerCase());
   });
 
   it('describes nodes generically', () => {
@@ -98,12 +110,12 @@ describe('anonymisation', () => {
 describe('profile', () => {
   it('states the name, role and availability terms the site promises', () => {
     expect(profile.name).toBe('Khang Nguyen Tran');
-    expect(profile.role).toBe('Physical Design Engineer');
-    expect(profile.availability.status).toMatch(/Winter 2027/);
+    expect(profile.role).toBe('M.ENG. ECE AT UOTTAWA');
     expect(profile.availability.status).toMatch(/Summer 2027/);
+    expect(profile.availability.status).toMatch(/Fall 2027/);
     expect(profile.availability.terms.map((term) => term.term)).toEqual([
-      'Winter 2027',
       'Summer 2027',
+      'Fall 2027',
     ]);
   });
 
@@ -160,9 +172,9 @@ describe('experience', () => {
 });
 
 describe('case studies', () => {
-  it('has three studies with unique ids', () => {
+  it('keeps the project order with the test chip fourth and unique ids', () => {
     const ids = caseStudies.studies.map((study) => study.id);
-    expect(ids).toEqual(['noc', 'wrapper', 'ddr-phy']);
+    expect(ids).toEqual(['noc', 'wrapper', 'ddr-phy', 'test-chip']);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
@@ -178,7 +190,7 @@ describe('case studies', () => {
 
   it('keeps the strongest project first with its real numbers', () => {
     const noc = caseStudies.studies[0];
-    expect(noc?.name).toContain('3.7M');
+    expect(noc?.name).toContain('3M7');
     expect(noc?.scale.some((metric) => metric.value === '801 MHz')).toBe(true);
   });
 });

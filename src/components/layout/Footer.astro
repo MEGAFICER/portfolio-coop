@@ -1,7 +1,7 @@
 ---
 import { profile } from '../../data';
 import { withBase } from '../../lib/paths';
-import { resumeHref } from '../../lib/resume';
+import { RESUME_BASENAME, resumeHref } from '../../lib/resume';
 
 const base = import.meta.env.BASE_URL;
 const mailto = `mailto:${profile.email}`;
@@ -33,7 +33,12 @@ const mailto = `mailto:${profile.email}`;
         </a>
       </li>
       <li>
-        <a class="link" href={resumeHref(base)} download>
+        <a
+          class="link"
+          href={resumeHref(base)}
+          download={`${RESUME_BASENAME}.pdf`}
+          data-resume-download
+        >
           Resume (PDF)
         </a>
       </li>

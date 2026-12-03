@@ -2,7 +2,7 @@
 
 - **Status:** Implemented
 - **Owner:** Khang Nguyen Tran
-- **Last updated:** 2026-11-23
+- **Last updated:** 2026-12-03
 - **Verification:** `npm run build`, `tests/unit/content.test.ts`, `tests/e2e/home.spec.ts`
 
 ## Purpose
@@ -33,12 +33,12 @@ The portfolio is a single static site for one person, deployed to GitHub Pages. 
 | 1     | Hero            | `#top`         | via brand     |
 | 2     | Impact strip    | —              | no            |
 | 3     | About           | `#about`       | yes           |
-| 4     | Selected work   | `#work`        | yes           |
-| 5     | Experience      | `#experience`  | yes           |
-| 6     | Supporting work | `#engagements` | no            |
-| 7     | Toolchain       | `#skills`      | yes           |
-| 8     | Mentoring       | `#mentoring`   | no            |
-| 9     | Education       | `#education`   | no            |
+| 4     | Education       | `#education`   | yes           |
+| 5     | Selected work   | `#work`        | yes           |
+| 6     | Experience      | `#experience`  | yes           |
+| 7     | Supporting work | `#engagements` | no            |
+| 8     | Toolchain       | `#skills`      | yes           |
+| 9     | Mentoring       | `#mentoring`   | no            |
 | 10    | Contact         | `#contact`     | yes           |
 
 ## Acceptance criteria
@@ -47,7 +47,7 @@ The portfolio is a single static site for one person, deployed to GitHub Pages. 
 2. Deleting a required field from any JSON file fails `npm run test` with a schema error naming the field.
 3. The rendered homepage contains exactly one `<h1>`, one `<main>` and every anchor listed above.
 4. With JavaScript blocked, the h1, all sections and the resume link are present in the DOM.
-5. No client name appears in any content file (see PRD-002 and ADR-0011).
+5. Customer and foundry labels appear only in the owner-requested project headings allowed by PRD-002 and ADR-0011.
 
 ## Out of scope
 

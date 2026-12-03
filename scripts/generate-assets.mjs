@@ -214,7 +214,7 @@ const ogHtml = `<!doctype html>
 <body>
   <div class="top">
     <div class="mark">KT</div>
-    <div class="kicker">Physical design engineer</div>
+    <div class="kicker">${escape(profile.role)}</div>
   </div>
   <div>
     <h1>${escape(profile.name)}</h1>
@@ -222,7 +222,7 @@ const ogHtml = `<!doctype html>
   </div>
   <div class="foot">
     <span>Ottawa · Montréal · Toronto</span>
-    <span class="accent">Winter 2027 / Summer 2027</span>
+    <span class="accent">${profile.availability.terms.map(({ term }) => escape(term)).join(' / ')}</span>
   </div>
 </body></html>`;
 

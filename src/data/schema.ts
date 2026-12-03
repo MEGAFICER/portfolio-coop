@@ -86,6 +86,7 @@ export const caseStudiesSchema = z.object({
         id: z.string().regex(/^[a-z0-9-]+$/, 'id must be a url-safe slug'),
         name: nonEmpty,
         context: nonEmpty,
+        summary: nonEmpty,
         scale: z
           .array(z.object({ value: nonEmpty, label: nonEmpty }))
           .min(2)

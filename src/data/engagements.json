@@ -2,9 +2,15 @@
   "intro": "The rest of the work, kept short: what the problem was and what was actually done.",
   "items": [
     {
-      "name": "94K-cell test chip",
-      "meta": ["93.9K standard cells", "114 memories", "56 TMU cell blocks"],
-      "body": "Floorplan cleanup, timing closure, power-integrity analysis and physical verification on a memory-heavy test chip. Debugged mem2out, in2out, in2mem and reg2reg paths; traced violations back to virtual-clock constraints and returned constraint fixes to the owners; closed large memory-interface hold violations; analysed IR-drop around memory regions and improved the power network and RLRP; fixed DRC and FAB_DRC and ran LVS."
+      "name": "UMC 22nm ASIC Full-chip - 800MHz - 4M4 Instances",
+      "meta": [
+        "Siemens Calibre",
+        "Full-flatten IR/EM",
+        "Power planning",
+        "800 MHz",
+        "4.4M instances"
+      ],
+      "body": "Performed full-flatten IR/EM checks and analysis in Siemens Calibre on a 22nm full-chip ASIC with 4.4M instances and an 800 MHz target. Handled power planning to improve IR-drop."
     },
     {
       "name": "GPU blocks — preCTS and CTS",
@@ -17,9 +23,9 @@
       "body": "Implemented functional, timing and metal-only ECOs, including netlist handling for metal-layer changes. Re-ran timing, DRC, LVS and FPPG after each ECO, and ran full-flatten top-level FESD and LVL checks before signoff."
     },
     {
-      "name": "Chip-top physical verification",
-      "meta": ["Chip-top", "Base layer", "Metal layer", "Script-accelerated"],
-      "body": "Chip-top PV support: base-layer and metal-layer DRC debugging, determining whether a violation originated in the block or at top level, fixing chip-top DRC, and scripting the debug loop so large violation sets could be triaged quickly."
+      "name": "TSMC Full-chip 12nm – Chip-top Physical Verification",
+      "meta": ["12nm", "Chip-top", "Base layer", "Metal layer", "Script-accelerated"],
+      "body": "Supported chip-top physical verification on a 12nm full-chip design: base-layer and metal-layer DRC debugging, determining whether a violation originated in the block or at top level, fixing chip-top DRC, and scripting the debug loop so large violation sets could be triaged quickly."
     }
   ]
 }

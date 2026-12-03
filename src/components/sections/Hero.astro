@@ -57,7 +57,7 @@ const mailto = `mailto:${profile.email}`;
         </div>
         <div>
           <dt>Terms</dt>
-          <dd>Winter 2027 internship · Summer 2027 co-op</dd>
+          <dd>{profile.availability.terms.map(({ term }) => `${term} co-op`).join(' · ')}</dd>
         </div>
         <div>
           <dt>Regions</dt>

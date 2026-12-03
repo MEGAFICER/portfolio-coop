@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { SECTIONS } from '@/lib/nav';
 
 describe('navigation registry', () => {
-  it('lists the five navigable sections in reading order', () => {
+  it('lists the six navigable sections in reading order', () => {
     expect(SECTIONS.map((section) => section.id)).toEqual([
       'about',
+      'education',
       'work',
       'experience',
       'skills',

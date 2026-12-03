@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const SECTIONS = ['about', 'work', 'experience', 'skills', 'contact'];
+const SECTIONS = ['about', 'education', 'work', 'experience', 'skills', 'contact'];
 
 test.describe('home page', () => {
   test('renders the name, role and availability', async ({ page }) => {
@@ -9,7 +9,7 @@ test.describe('home page', () => {
     await expect(page).toHaveTitle(/Khang Nguyen Tran/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Khang Nguyen Tran');
     await expect(
-      page.getByText('Open to Winter 2027 internships and Summer 2027 co-op terms').first(),
+      page.getByText('Open to Summer 2027 and Fall 2027 co-op terms').first(),
     ).toBeVisible();
 
     const description = await page.locator('meta[name="description"]').getAttribute('content');
@@ -51,7 +51,7 @@ test.describe('home page', () => {
 
     expect(data['@type']).toBe('Person');
     expect(data.name).toBe('Khang Nguyen Tran');
-    expect(data.jobTitle).toBe('Physical Design Engineer');
+    expect(data.jobTitle).toBe('M.ENG. ECE AT UOTTAWA');
     expect(data.email).toBe('mailto:ktran037@uottawa.ca');
     expect(data.sameAs).toHaveLength(2);
   });
@@ -59,7 +59,7 @@ test.describe('home page', () => {
   test('exposes canonical and social metadata', async ({ page }) => {
     await page.goto('./');
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toMatch(/\/portfolio\/$/);
+    expect(canonical).toMatch(/\/portfolio-coop\/$/);
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(ogImage).toMatch(/og\/og\.png$/);
@@ -122,7 +122,7 @@ test.describe('resume delivery', () => {
     ]);
 
     expect(download.suggestedFilename()).toMatch(
-      /^Khang-Nguyen-Tran-Resume-\d{4}-\d{2}-\d{2}-\d{4}\.pdf$/,
+      /^Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-\d{4}-\d{2}-\d{2}-\d{4}\.pdf$/,
     );
 
     const path = await download.path();

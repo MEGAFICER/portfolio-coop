@@ -1,10 +1,11 @@
 {
-  "intro": "Three blocks that show the range: a multi-million-instance implementation problem, a constraint-and-corner debugging problem, and a signoff problem. Customer names and product identifiers are withheld; the numbers are real.",
+  "intro": "Selected physical design projects covering netlist-to-GDSII implementation, timing closure, DDR PHY delivery and test-chip implementation.",
   "studies": [
     {
       "id": "noc",
-      "name": "3.7M-instance networking block",
+      "name": "TSMC 7nm Network-on-chip (NOC) – 800MHz - 3M7 Instances",
       "context": "7nm-class advanced node · taped out",
+      "summary": "Implemented a 3.7M-instance networking block through GDSII handoff, resolving congestion, clock-tree and timing issues. Added Tcl checks to verify ECO placement.",
       "scale": [
         { "value": "3.7M", "label": "instances" },
         { "value": "20.2K", "label": "pins" },
@@ -24,8 +25,9 @@
     },
     {
       "id": "wrapper",
-      "name": "1.4M-instance wrapper / EMI block",
+      "name": "INTEL 16nm EMI block – 528MHz - 1M4 Instances",
       "context": "16nm-class node · taped out",
+      "summary": "Audited SDC constraints and PVT corners in Innovus, then closed timing on a 1.4M-instance EMI block for tape-out.",
       "scale": [
         { "value": "1.4M", "label": "instances" },
         { "value": "13K", "label": "pins" },
@@ -44,8 +46,9 @@
     },
     {
       "id": "ddr-phy",
-      "name": "DDR PHY datapath blocks",
+      "name": "UMC 14nm DDR PHY IP - 13k Instances",
       "context": "14nm-class node · taped out",
+      "summary": "Implemented north-south and east-west DDR PHY variants through floorplanning, placement, CTS and routing, closing setup/hold timing and physical verification for tape-out.",
       "scale": [
         { "value": "13.4K", "label": "cells, NS block" },
         { "value": "10.7K", "label": "cells, EW block" },
@@ -61,6 +64,27 @@
       ],
       "outcome": "Taped out with physical verification clean. The paired-orientation work made the NS/EW variant flow routine rather than bespoke.",
       "tags": ["Full flow", "Setup/hold", "FPPG", "DRC/LVS", "Tape-out"]
+    },
+    {
+      "id": "test-chip",
+      "name": "UMC 22nm Test chip Implementation - 94k Instances",
+      "context": "22nm test chip · implementation",
+      "summary": "Handled floorplan cleanup, timing closure, power-integrity analysis and physical verification for a memory-heavy 94K-instance test chip.",
+      "scale": [
+        { "value": "94K", "label": "instances" },
+        { "value": "114", "label": "memories" },
+        { "value": "56", "label": "TMU cell blocks" },
+        { "value": "DRC/LVS", "label": "verification" }
+      ],
+      "problem": "A memory-heavy test chip with 93.9K standard cells, 114 memories and 56 TMU cell blocks required floorplan cleanup, timing closure, power-integrity analysis and physical verification.",
+      "approach": [
+        "Debugged mem2out, in2out, in2mem and reg2reg paths; traced violations back to virtual-clock constraints and returned constraint fixes to the owners.",
+        "Closed large memory-interface hold violations.",
+        "Analysed IR-drop around memory regions and improved the power network and RLRP.",
+        "Fixed DRC and FAB_DRC violations and ran LVS."
+      ],
+      "outcome": "Closed large memory-interface hold violations, improved the power network, fixed DRC and FAB_DRC violations and ran LVS.",
+      "tags": ["Floorplan", "Timing closure", "IR-drop", "Power integrity", "DRC/LVS"]
     }
   ]
 }

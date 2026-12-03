@@ -1,7 +1,7 @@
 /**
  * Base-path helpers.
  *
- * GitHub Pages serves this project site from `/portfolio/`, so every internal
+ * GitHub Pages serves this project site from `/portfolio-coop/`, so every internal
  * URL must be prefixed with `import.meta.env.BASE_URL`. Keeping the join logic
  * in one tested function is the cheapest way to avoid the classic
  * "works locally, 404 on Pages" asset bug.

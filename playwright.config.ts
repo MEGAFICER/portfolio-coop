@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4322;
-const BASE_PATH = '/portfolio/';
+const BASE_PATH = '/portfolio-coop/';
 
 /**
  * E2E and accessibility tests run against the real production build served by

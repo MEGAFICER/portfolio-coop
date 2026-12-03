@@ -1,6 +1,6 @@
 # ADR-0011 — Anonymised clients, real numbers
 
-- **Status:** Accepted (provisional — owner confirmation pending, issue #3)
+- **Status:** Accepted; owner-supplied project-label exceptions for the local co-op copy added 2026-12-03
 - **Date:** 2026-11-23
 - **Deciders:** Khang Nguyen Tran (decision owner), project maintainers
 - **Related:** PRD-002, PRD-012
@@ -13,11 +13,13 @@ At the same time, vague copy ("worked on advanced-node blocks") destroys the ent
 
 ## Decision
 
-Publish **employers** (Faraday, Uniquify, Synopsys — already public on LinkedIn) and withhold **customers, product names and foundry names**. Keep every quantitative detail: instance counts, pin counts, frequencies, cell counts, memory counts, block orientations.
+The original portfolio withholds customer, product and foundry names while naming employers and retaining quantitative details.
 
-Node descriptions become generically identifying tiers: `7nm-class`, `16nm-class`, `14nm-class`. Case studies are titled by scale, not by product: "3.7M-instance networking block", "1.4M-instance wrapper/EMI block", "DDR PHY datapath blocks".
+On 2026-12-03, the owner explicitly supplied TSMC, INTEL and UMC labels for six named projects in the local co-op version. Use those requested labels in the project headings. Keep other customer and product identifiers withheld and preserve the original detailed metrics unless the owner supplies a correction.
 
-A unit test (`tests/unit/content.test.ts`) fails the build if any banned customer name appears in the content files.
+The six allowed headings are recorded in `tests/unit/content.test.ts`. Its existing name checks exclude only those exact heading strings, so other occurrences remain blocked. Generic node descriptions may still appear in the detailed content.
+
+The owner initially requested local-only work, then explicitly authorized uploading this co-op version to the new private `MEGAFICER/portfolio-coop` repository on 2026-12-03. The original `MEGAFICER/portfolio` repository remains excluded. Website publishing is a separate manual workflow. The supplied labels do not assert employer clearance.
 
 ## Alternatives considered
 
@@ -30,12 +32,12 @@ A unit test (`tests/unit/content.test.ts`) fails the build if any banned custome
 
 **Positive**
 
-- Publishable today without exposing customer identity.
+- The local co-op copy uses the project headings explicitly requested by the owner.
 - Still highly specific: a PD hiring manager can tell a 3.7M-instance, 801 MHz, 20K-pin block from a toy project.
-- The ban list is enforced in code, so a future careless edit cannot leak a name.
+- The ban list remains enforced outside the six approved project headings.
 
 **Negative / risks**
 
 - Some recruiters infer less about the exact product domain; mitigated by naming the problem class (networking NoC, wrapper/EMI, DDR PHY).
 - The node tiers are one abstraction step away from a name; if Khang's employer considers even node + frequency identifying, this ADR must be revisited.
-- Provisional status: Khang must confirm the policy (issue #3). If he later obtains clearance, replace the tiers with real names in `src/data/*.json` — no component changes needed.
+- The earlier issue #3 remains part of the original portfolio's handover; it is not a prerequisite for the explicitly requested local edits.
