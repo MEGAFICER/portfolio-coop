@@ -28,7 +28,7 @@ The site is served under `/portfolio-coop/` because it is a GitHub Pages **proje
 | Script                            | What it does                                                              |
 | --------------------------------- | ------------------------------------------------------------------------- |
 | `npm run dev`                     | Dev server with HMR at `/portfolio-coop/`                                 |
-| `npm run build`                   | Generates the resume PDF, OG image and touch icon, then builds `dist/`    |
+| `npm run build`                   | Preserves the supplied CV, generates social images, then builds `dist/`   |
 | `npm run build:fast`              | `astro build` only, skipping generated assets (assets must already exist) |
 | `npm run serve`                   | Serves the built `dist/` at `http://localhost:4322/portfolio-coop/`       |
 | `npm run check`                   | `astro check` — TypeScript and Astro diagnostics                          |
@@ -56,7 +56,7 @@ src/
   pages/           index.astro, 404.astro
   styles/          tokens, base, layout, motion
 scripts/
-  generate-assets.mjs   resume PDF, OG image, touch icon (Playwright)
+  generate-assets.mjs   OG image and touch icon (Playwright); preserves supplied CV
   serve-dist.mjs        static server used by Playwright and Lighthouse
 tests/
   unit/            Vitest: logic, schemas, SEO, contrast
@@ -86,16 +86,16 @@ Rules enforced by tests:
 
 - The owner-supplied TSMC, INTEL and UMC project titles are allowed in the local co-op copy. Other customer or foundry names remain withheld (`tests/unit/content.test.ts`). See `docs/adr/ADR-0011-confidentiality-policy.md`.
 - Every field in `src/data/schema.ts` is required unless marked optional. A missing field fails the build with the field name.
-- The same data feeds the page, the resume PDF and the structured data. Edit once.
+- The same data feeds the page and the structured data. The downloadable CV is a separate, owner-supplied PDF.
 
 ## Resume
 
-`public/resume/khang-nguyen-tran-resume.pdf` is **generated at build time** from `src/data/*.json` by `scripts/generate-assets.mjs` and is gitignored. The download button names the file `Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf` at click time. Without JavaScript, the filename keeps the same name, education and co-op label without the timestamp. The PDF's section order is unchanged.
+`public/resume/khang-nguyen-tran-resume.pdf` is the exact owner-supplied `Khang_Nguyen_Tran_Resume_Co-op.pdf`, tracked in Git and served unchanged. Builds generate only the social preview and touch icon; they never rewrite the CV. The download button keeps the existing `Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf` naming convention. Without JavaScript, the filename omits the timestamp.
 
-To publish your own designed PDF instead:
+To update the CV:
 
 1. Drop your file at `public/resume/khang-nguyen-tran-resume.pdf`.
-2. Change the `build` script in `package.json` to `astro build` (skip `npm run assets`), or keep the generator and only override this file after building.
+2. Keep the build script unchanged; it preserves the supplied PDF.
 3. If the filename changes, update `RESUME_FILE` in `src/lib/resume.ts`.
 4. Run `npm test && npm run build`.
 

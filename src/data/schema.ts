@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
 /**
- * Runtime contracts for every piece of content on the site. The JSON files in
- * this directory are the single source of truth for the page, the generated
- * PDF and the JSON-LD. `src/data/index.ts` parses them at build time, so a
- * malformed entry fails the build instead of shipping.
+ * Runtime contracts for the page content and JSON-LD. The downloadable CV is
+ * an owner-supplied PDF. `src/data/index.ts` parses the JSON at build time, so
+ * a malformed entry fails the build instead of shipping.
  */
 
 const nonEmpty = z.string().trim().min(1);

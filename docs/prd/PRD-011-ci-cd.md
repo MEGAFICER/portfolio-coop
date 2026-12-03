@@ -17,7 +17,7 @@ A push to `main` validates the private co-op repository without publishing a web
 | FR-11.2  | Deployment uses GitHub's official Pages actions with OIDC, not a personal access token.                         | Must     |
 | FR-11.3  | Only one deployment runs at a time; an in-flight deployment is not cancelled.                                   | Must     |
 | FR-11.4  | Pull requests run lint, format, type check, unit tests, build, e2e and axe.                                     | Must     |
-| FR-11.5  | The deploy job uploads exactly `dist/`; generated assets (PDF, OG image, icons) are part of it.                 | Must     |
+| FR-11.5  | The deploy job uploads exactly `dist/`, including the supplied CV and generated social images.                  | Must     |
 | FR-11.6  | The workflow runs on Node 24 with npm caching.                                                                  | Must     |
 | FR-11.7  | Chromium is installed in CI because the resume PDF and OG image are build artifacts.                            | Must     |
 | FR-11.8  | Failed e2e runs upload the Playwright report for debugging.                                                     | Must     |

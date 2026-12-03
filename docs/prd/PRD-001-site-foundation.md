@@ -20,7 +20,7 @@ The portfolio is a single static site for one person, deployed to GitHub Pages. 
 | FR-1.1 | The site is built with Astro and outputs fully static HTML, CSS and assets.                 | Must     |
 | FR-1.2 | All body copy, dates, metrics and links live in `src/data/*.json`, not inside components.   | Must     |
 | FR-1.3 | Each JSON file is validated by a Zod schema at build time; invalid content fails the build. | Must     |
-| FR-1.4 | The same data feeds the page, the generated resume PDF and the JSON-LD structured data.     | Must     |
+| FR-1.4 | JSON feeds the page and JSON-LD; the downloadable CV is a tracked owner-supplied PDF.       | Must     |
 | FR-1.5 | The site is one scrolling page with anchored sections and no secondary routes.              | Must     |
 | FR-1.6 | A styled 404 page exists because GitHub Pages serves one automatically for unknown paths.   | Must     |
 | FR-1.7 | Navigation targets are defined once in `src/lib/nav.ts` and reused by the header and tests. | Should   |

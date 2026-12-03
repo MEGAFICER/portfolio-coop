@@ -1,7 +1,7 @@
 import { formatFilenameStamp } from './datetime';
 import { withBase } from './paths';
 
-/** Name of the PDF shipped in `public/resume/`, generated at build time. */
+/** Owner-supplied CV shipped unchanged in `public/resume/`. */
 export const RESUME_FILE = 'khang-nguyen-tran-resume.pdf';
 export const RESUME_PATH = `resume/${RESUME_FILE}`;
 export const RESUME_BASENAME = 'Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op';
