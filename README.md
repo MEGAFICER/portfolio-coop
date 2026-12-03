@@ -90,7 +90,7 @@ Rules enforced by tests:
 
 ## Resume
 
-`public/resume/khang-nguyen-tran-resume.pdf` is the exact owner-supplied `Khang_Nguyen_Tran_Resume_Co-op.pdf`, tracked in Git and served unchanged. Builds generate only the social preview and touch icon; they never rewrite the CV. The download button keeps the existing `Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf` naming convention. Without JavaScript, the filename omits the timestamp.
+`public/resume/khang-nguyen-tran-resume.pdf` is the owner-supplied `Khang_Nguyen_Tran_Resume_Co-op.pdf` with the requested portfolio address and hyperlink corrected to `https://megaficer.github.io/portfolio-coop/`. The rest of its content and layout are preserved. It is tracked in Git and served unchanged by builds, which generate only the social preview and touch icon. The download button keeps the existing `Khang-Nguyen-Tran-MEng-ECE-uOttawa-resume_co_op-YYYY-MM-DD-HHmm.pdf` naming convention. Without JavaScript, the filename omits the timestamp.
 
 To update the CV:
 

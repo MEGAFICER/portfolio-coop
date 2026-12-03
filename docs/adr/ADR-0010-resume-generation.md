@@ -7,11 +7,11 @@
 
 ## Context
 
-The original site generated its résumé from JSON. The owner has now supplied `Khang_Nguyen_Tran_Resume_Co-op.pdf` and requested that Download Resume serve that exact CV.
+The original site generated its résumé from JSON. The owner supplied `Khang_Nguyen_Tran_Resume_Co-op.pdf` for Download Resume and subsequently requested correcting its displayed portfolio address and clickable hyperlink to `https://megaficer.github.io/portfolio-coop/`. All other content and layout are preserved.
 
 ## Decision
 
-1. Track the supplied CV at `public/resume/khang-nguyen-tran-resume.pdf` and serve its bytes unchanged.
+1. Track the supplied CV and owner-requested corrections at `public/resume/khang-nguyen-tran-resume.pdf`; builds serve those stored bytes unchanged.
 2. The build checks that this file exists, then generates only the Open Graph image and touch icon. It does not print, reformat or overwrite the CV.
 3. Preserve the supplied document's page size, layout and two-page content.
 4. Keep the existing timestamped download filename and stable public resource URL.
