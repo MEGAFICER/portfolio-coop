@@ -1,19 +1,19 @@
 # PRD-011 — CI/CD and deployment
 
-- **Status:** CI implemented; Pages publishing is manual for the private co-op repository
+- **Status:** CI and Pages publishing enabled for the public co-op repository
 - **Owner:** Khang Nguyen Tran
 - **Last updated:** 2026-12-03
 - **Verification:** `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`
 
 ## Purpose
 
-A push to `main` validates the private co-op repository without publishing a website. A separately triggered deployment workflow publishes the site when requested.
+A push to `main` validates and publishes the public co-op portfolio. Deployment can also be triggered manually.
 
 ## Requirements
 
 | ID       | Requirement                                                                                                     | Priority |
 | -------- | --------------------------------------------------------------------------------------------------------------- | -------- |
-| FR-11.1  | Pushes run CI; the Pages deployment runs only through a manual workflow dispatch.                               | Must     |
+| FR-11.1  | Pushes to `main` run CI and publish the site; manual workflow dispatch is also available.                       | Must     |
 | FR-11.2  | Deployment uses GitHub's official Pages actions with OIDC, not a personal access token.                         | Must     |
 | FR-11.3  | Only one deployment runs at a time; an in-flight deployment is not cancelled.                                   | Must     |
 | FR-11.4  | Pull requests run lint, format, type check, unit tests, build, e2e and axe.                                     | Must     |
@@ -35,7 +35,7 @@ pull_request ──► ci.yml
                   ├─ playwright test (3 projects)
                   └─ lighthouse (dist artifact)
 
-manual run ───► deploy.yml
+push main ────► deploy.yml
                   ├─ npm ci → chromium → build
                   ├─ configure-pages
                   ├─ upload-pages-artifact (dist)
@@ -44,7 +44,7 @@ manual run ───► deploy.yml
 
 ## Acceptance criteria
 
-1. A push to `main` runs CI without starting a Pages deployment; publishing requires a manual workflow run.
+1. A push to `main` runs CI and a Pages deployment; the live site uses the resulting build.
 2. A pull request with a lint error, failing test or axe violation cannot merge.
 3. A deploy never publishes a `dist/` missing the resume PDF or OG image.
 4. Re-running a failed deploy is safe and idempotent.

@@ -2,10 +2,10 @@
 
 Portfolio site for **Khang Nguyen Tran**, MEng ECE student at the University of Ottawa, seeking Summer and Fall 2027 co-op positions. One scrolling page: about, education, four case studies, experience, toolchain, mentoring, contact, plus a downloadable resume.
 
-- **Repository:** https://github.com/MEGAFICER/portfolio-coop _(private)_
-- **Configured site URL:** https://megaficer.github.io/portfolio-coop/ _(requires a separate Pages deployment)_
+- **Repository:** https://github.com/MEGAFICER/portfolio-coop _(public)_
+- **Site URL:** https://megaficer.github.io/portfolio-coop/
 - **Stack:** Astro 7 · TypeScript strict · hand-written CSS · Vitest · Playwright · Lighthouse CI
-- **Hosting:** Prepared for GitHub Pages, with a manually triggered deployment workflow
+- **Hosting:** GitHub Pages, deployed from `main` by GitHub Actions
 
 ---
 
@@ -101,16 +101,16 @@ To update the CV:
 
 ## Deployment
 
-The private repository upload does not publish a website. The workflow `.github/workflows/deploy.yml` can build and publish the site when run manually, using GitHub's official Pages actions (OIDC, no stored tokens).
+The workflow `.github/workflows/deploy.yml` builds and publishes the site on pushes to `main`, using GitHub's official Pages actions (OIDC, no stored tokens). It can also be run manually.
 
 **One-time setup, done by the repository owner (Khang):**
 
 1. Repository → **Settings → Pages**.
 2. **Build and deployment → Source: GitHub Actions**.
-3. When ready to publish, run the **Deploy to GitHub Pages** workflow manually from Actions.
+3. Push to `main`, or run the **Deploy to GitHub Pages** workflow manually from Actions.
 4. The site appears at `https://megaficer.github.io/portfolio-coop/`.
 
-The original repository's issue numbers and `docs/HANDOVER.md` refer to the earlier portfolio release. Pages has not been enabled as part of this source upload.
+The original repository's issue numbers and `docs/HANDOVER.md` refer to the earlier portfolio release. The co-op version uses its own repository and Pages deployment.
 
 ### Changing the URL
 

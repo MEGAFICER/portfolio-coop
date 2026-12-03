@@ -7,7 +7,7 @@
 
 ## Context
 
-The original repository lives under Khang's account (`MEGAFICER/portfolio`) and publishes on pushes to `main`. The co-op copy uses the separate private `MEGAFICER/portfolio-coop` repository; its source upload does not publish a website.
+The original repository lives under Khang's account (`MEGAFICER/portfolio`). The co-op copy uses the separate `MEGAFICER/portfolio-coop` repository, which the owner made public and requested to publish on 2026-12-03.
 
 The build now includes generated artifacts (resume PDF, OG image, touch icon) that require a headless browser, so deployment must run a real build job, not just upload a folder.
 
@@ -21,7 +21,7 @@ Use **GitHub Actions** with the official Pages actions:
 
 Authenticate with OIDC (`id-token: write`) and `pages: write`, driven by a `github-pages` environment. Deploy only from `main`, with `concurrency: pages` and `cancel-in-progress: false` so an in-flight deploy is never torn apart.
 
-For the co-op repository, deployment is triggered manually. Repository visibility and Pages publication remain separate from the authorized source upload.
+For the co-op repository, deployment runs on pushes to `main` and can also be triggered manually. The owner's publication request authorizes the co-op website only; the original portfolio is not changed.
 
 ## Alternatives considered
 
@@ -40,5 +40,5 @@ For the co-op repository, deployment is triggered manually. Repository visibilit
 **Negative / risks**
 
 - **Owner action required:** Pages must be enabled with "GitHub Actions" as the source (Settings → Pages). Until then, `deploy-pages` fails. Tracked as issue #1.
-- GitHub Pages requires a supported paid plan for private repositories. The co-op repository remains private until the owner requests otherwise.
+- The co-op repository is public, as confirmed after the owner's visibility change, and can use GitHub Pages on GitHub Free.
 - Builds need Chromium in CI (~1 min overhead) because the resume PDF is a build artifact.
